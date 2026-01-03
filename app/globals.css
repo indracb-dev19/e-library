@@ -1,26 +1,89 @@
 @import "tailwindcss";
 
+@theme {
+  --color-bg-main: #F7F5F2;
+  --color-primary: #2F5D50;
+  --color-primary-hover: #244A40;
+  --color-secondary-border: #2F5D50;
+  --color-secondary-hover: #EAF2EF;
+  --color-secondary-dark: #1F1B18;
+  --color-accent-main: #C8A45D;
+  --color-bg-card: #FFFFFF;
+  --color-text-muted: #6E6E6E;
+  --font-playfair-display: "Playfair Display", serif;
+  --font-inter: "Inter", sans-serif;
+  --font-color-secondary: #2F5D50;
+  --success: #4F8A6B;
+  --warning: #D6A545;
+  --error: #B5483A;
+  --info: #4A6FA5;
+}
+
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  background: var(--color-bg-main);
+  color: #2B2B2B;
+  font-family: var(--font-inter);
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+@layer base {
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-playfair-display);
+  }
+
+  h1 {
+    @apply text-[30px] font-bold
+  }
+
+  button {
+    @apply text-[14px]
+  }
+
+  input {
+    @apply bg-white border border-[#D8D2C8] focus:border-[#2F5D50] focus:border p-1 rounded-sm
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@utility rounded-sm {
+  border-radius: 6px !important;
+}
+
+@utility rounded-md {
+  border-radius: 8px !important;
+}
+
+@utility rounded-lg {
+  border-radius: 12px !important;
+}
+
+@utility rounded-xl {
+  border-radius: 16px !important;
+}
+
+@utility btn-base-spacing {
+  @apply px-8 py-[3px];
+}
+
+@layer components {
+  .btn-primary {
+    @apply bg-[var(--color-primary)] shadow-md rounded-sm text-white btn-base-spacing cursor-pointer transition-colors hover:bg-[var(--color-primary-hover)]
+  }
+
+  .btn-secondary {
+    @apply bg-transparent shadow-sm rounded-sm btn-base-spacing text-[var(--font-color-secondary)] border border-[var(--color-secondary-border)] cursor-pointer transition-colors hover:bg-[var(--color-secondary-hover)]
+  }
+
+  .btn-danger {
+    @apply bg-[var(--error)] shadow-md rounded-sm btn-base-spacing text-white cursor-pointer transition-colors hover:bg-[#9E3F33]
+  }
+
+  .card {
+    @apply bg-[var(--color-bg-card)] shadow-md border border-[#E6E2DC] rounded-lg p-3
+  }
 }
